@@ -28,14 +28,14 @@ const accountDetails = requiredAccounts.map(({ tokenKey, ownerKey }, index) => {
   return { token, owner };
 });
 
-const repo = "darkryptus/script";
+const repo = "script";
 const branch = "main";
 const location = "Australia";
 
 async function createCodespace(octokit, owner) {
   try {
     const response = await octokit.request("POST /repos/{owner}/{repo}/codespaces", {
-      owner,
+      owner: "darkryptus",
       repo,
       ref: branch,
       location,
@@ -99,10 +99,10 @@ async function startAllAccountCodespaces() {
 startAllAccountCodespaces();
 
 // Repeat every 60 minutes
-setInterval(startAllAccountCodespaces, 60 * 30 * 1000);
+setInterval(startAllAccountCodespaces, 60 * 60 * 1000);
 
 app.get("/", (req, res) => {
-  res.send("Server running and managing 2 codespaces per account every 30 minutes.");
+  res.send("Server running and managing 2 codespaces per account every 60 minutes.");
 });
 
 app.listen(PORT, () => {
