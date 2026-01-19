@@ -99,10 +99,10 @@ async function startAllAccountCodespaces() {
 startAllAccountCodespaces();
 
 // Repeat every 60 minutes
-setInterval(startAllAccountCodespaces, 60 * 60 * 1000);
+setInterval(startAllAccountCodespaces, 60 * 30 * 1000);
 
 app.get("/", (req, res) => {
-  res.send("Server running and managing 2 codespaces per account every 60 minutes.");
+  res.send("Server running and managing 2 codespaces per account every 30 minutes.");
 });
 
 app.listen(PORT, () => {
