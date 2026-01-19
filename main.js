@@ -30,7 +30,7 @@ const accountDetails = requiredAccounts.map(({ tokenKey, ownerKey }, index) => {
 
 const repo = "script";
 const branch = "main";
-const location = "Australia";
+const location = "WestUs2";
 
 async function createCodespace(octokit, owner) {
   try {
